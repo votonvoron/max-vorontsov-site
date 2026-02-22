@@ -1,0 +1,149 @@
+/* ============================================
+   HERO FLAT — плоский стиль, вертикальный ритм, CTA в ряд
+   ============================================ */
+
+/* ---- Контейнер и ширина ---- */
+.hero-simple .hero-content {
+  width: 100%;
+  max-width: 760px;
+  min-width: 0;
+}
+
+/* ---- Внутренние отступы hero-секции ---- */
+.hero-simple .hero-inner {
+  padding-top: clamp(48px, 6vw, 96px);
+  padding-bottom: clamp(48px, 6vw, 96px);
+  padding-left: clamp(20px, 4vw, 48px);
+  padding-right: clamp(20px, 4vw, 48px);
+}
+
+/* ---- Вертикальный ритм (hero-text-stack) ---- */
+.hero-text-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0;
+}
+
+.hero-text-stack .hero-kicker-wrap {
+  margin-bottom: 16px;
+}
+
+.hero-text-stack .hero-title {
+  margin-bottom: 24px;
+}
+
+.hero-text-stack .hero-lead {
+  margin-bottom: 32px;
+}
+
+.hero-text-stack .hero-cta-row {
+  margin-bottom: 24px;
+}
+
+.hero-text-stack .hero-supporting {
+  margin: 0;
+}
+
+/* ---- Типографика: eyebrow ---- */
+.hero-simple .hero-kicker {
+  font-size: clamp(12px, 1.2vw, 14px);
+  letter-spacing: 0.2em;
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.5);
+  text-transform: uppercase;
+}
+
+/* ---- Типографика: H1 ---- */
+.hero-simple .hero-title {
+  font-size: clamp(48px, 6vw, 88px);
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+  font-weight: 700;
+  color: #f5f5f7;
+  max-width: 12ch;
+}
+
+/* ---- Типографика: lead ---- */
+.hero-simple .hero-lead {
+  font-size: clamp(18px, 2vw, 24px);
+  line-height: 1.55;
+  color: rgba(245, 245, 247, 0.78);
+  max-width: 760px;
+}
+
+/* ---- CTA row: две кнопки в одну строку ---- */
+.hero-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  width: fit-content;
+}
+
+@media (max-width: 767px) {
+  .hero-cta-row {
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+    max-width: 360px;
+    gap: 10px;
+  }
+}
+
+/* ---- Supporting text: отдельный блок, нормальная ширина ---- */
+.hero-supporting {
+  font-size: clamp(16px, 1.8vw, 20px);
+  line-height: 1.55;
+  color: rgba(245, 245, 247, 0.65);
+  max-width: 640px;
+}
+
+/* ---- Кнопки в hero используют общий стиль .btn (как форма контакта); только визуальные переопределения ---- */
+.hero-simple .hero-cta-row .btn {
+  font-weight: 500;
+  transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease, transform 160ms ease;
+  box-shadow: none;
+}
+
+.hero-simple .hero-cta-row .btn:hover {
+  box-shadow: none;
+}
+
+.hero-simple .hero-cta-row .btn:active {
+  transform: translateY(0);
+}
+
+.hero-simple .hero-cta-row .btn-primary {
+  background: var(--accent);
+  color: #fff;
+  border: none;
+}
+
+.hero-simple .hero-cta-row .btn-primary:hover {
+  background: var(--accent-hover);
+  border: none;
+}
+
+.hero-simple .hero-cta-row .btn-ghost {
+  background: rgba(255, 255, 255, 0.06);
+  color: rgba(245, 245, 247, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+}
+
+.hero-simple .hero-cta-row .btn-ghost:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.32);
+}
+
+.hero-simple .hero-cta-row .btn:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(10, 132, 255, 0.4);
+}
+
+@media (max-width: 767px) {
+  .hero-simple .hero-cta-row .btn {
+    width: 100%;
+    justify-content: center;
+  }
+}

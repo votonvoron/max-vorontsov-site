@@ -1,0 +1,50 @@
+/* Свечение hero — только CSS, без blend mode и без JS. Всегда видно на чёрном. */
+
+.hero-glow {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+/* Свечение сверху: радиальный ореол + вертикальное затухание вниз */
+.hero-glow-ambient {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(
+      ellipse 100% 70% at 50% -10%,
+      rgba(255, 255, 255, 0.4) 0%,
+      rgba(255, 255, 255, 0.2) 25%,
+      rgba(255, 255, 255, 0.07) 50%,
+      transparent 75%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.12) 0%,
+      rgba(255, 255, 255, 0.04) 30%,
+      transparent 70%
+    );
+  animation: hero-glow-pulse 6s ease-in-out infinite;
+}
+
+/* Лучи: полосы света от верхнего центра вниз (несколько углов через один слой) */
+.hero-glow-rays {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(255,255,255,0.15) 0%, transparent 50%),
+    linear-gradient(172deg, rgba(255,255,255,0.08) 0%, transparent 45%),
+    linear-gradient(188deg, rgba(255,255,255,0.08) 0%, transparent 45%),
+    linear-gradient(165deg, rgba(255,255,255,0.05) 0%, transparent 40%),
+    linear-gradient(195deg, rgba(255,255,255,0.05) 0%, transparent 40%);
+  background-size: 100% 100%;
+  background-position: 0 0, 0 0, 0 0, 0 0, 0 0;
+  background-repeat: no-repeat;
+}
+
+@keyframes hero-glow-pulse {
+  0%, 100% { opacity: 0.9; }
+  50% { opacity: 1; }
+}

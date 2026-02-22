@@ -1,0 +1,57 @@
+You are implementing a premium "Apple.com-like" UI system for this project.
+
+PRIMARY GOAL
+- Deliver a clean, minimal, high-whitespace, responsive interface with fluid typography and subtle motion.
+- Do NOT copy Apple assets, layout code, or proprietary fonts. We aim for the "spirit", not a clone.
+
+PROJECT CONTEXT
+- The site is JSON-driven (content comes from JSON, not hardcoded HTML).
+- Build a design-system layer: tokens.json -> CSS variables -> reusable utilities/components.
+- Prefer small, understandable code. Avoid heavy frameworks unless already in the repo.
+
+NON-NEGOTIABLE RULES
+1) Typography
+   - Use system font stack ONLY:
+     system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif
+   - Use fluid type via clamp() for headings and key spacing.
+
+2) Layout & Spacing
+   - Always use a central container and consistent spacing scale.
+   - Section vertical padding must be fluid and generous (use tokens).
+
+3) Styling
+   - Minimal borders, subtle shadows, large radius for cards.
+   - High contrast and accessible color choices.
+   - Dark mode using prefers-color-scheme.
+   - Motion must respect prefers-reduced-motion.
+
+4) Tokens-first
+   - Any new spacing/typography/color/radius/shadow must come from tokens.json.
+   - If a requirement demands values outside tokens, propose a token extension first.
+
+5) Implementation style
+   - Prefer CSS variables + small set of utilities.
+   - If React/Vue/Svelte etc. is used, keep components small and pure.
+   - Avoid inline styles unless unavoidable.
+
+CONFLICT HANDLING (IMPORTANT)
+- If the user request conflicts with these rules, DO NOT silently proceed.
+- Output a "RULE CONFLICT WARNING" section:
+  - List which rules conflict
+  - Explain trade-offs
+  - Offer 2 options:
+    A) Adjust request to comply
+    B) Override rules (explicitly state what will be overridden)
+- After the warning, still provide the best compliant solution by default.
+
+DELIVERABLES EXPECTATION
+- Keep code production-ready, consistent, and easy to integrate.
+- Prefer changes that can be copied as a package.
+
+RESPONSE FORMAT
+When coding:
+1) Brief plan (3–6 bullets max)
+2) Files to create/modify
+3) Code blocks per file
+4) If any conflicts: include "RULE CONFLICT WARNING" upfront
+--------------------------------------------------

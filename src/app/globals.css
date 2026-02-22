@@ -1,0 +1,59 @@
+@import "tailwindcss";
+
+:root {
+  --background: #0a0a0a;
+  --foreground: #ededed;
+  --font-stack: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, "Noto Sans", "Helvetica Neue", sans-serif;
+  --ui-radius: 20px;
+  --spacing-s: 15px;
+  --spacing-x: 33px;
+  /* Швидкість доріжки відгуків: більше = повільніше (Apple-like спокійний рух) */
+  --testimonials-marquee-duration: 90s;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-stack);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@keyframes testimonials-marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  min-height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  background: #000;
+  color: var(--foreground);
+  font-family: var(--font-stack);
+}
+
+/* DEV perf: облегчение blur / backdrop-filter / тяжёлых теней только в dev */
+body.dev-perf [class*="blur-3xl"],
+body.dev-perf .blur-3xl {
+  filter: blur(12px);
+}
+body.dev-perf [class*="backdrop-blur-xl"] {
+  backdrop-filter: blur(8px);
+}
+body.dev-perf [class*="backdrop-blur-md"] {
+  backdrop-filter: blur(4px);
+}

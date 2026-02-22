@@ -1,0 +1,110 @@
+/* === BACKGROUND: cinematic grain gradient (close to your reference) === */
+
+:root {
+  --bg-deep: #04030a;
+  --blue-core: #2d63d6;
+  --blue-soft: #6ea2ff;
+  --violet: #6d63b8;
+  --magenta: #b6577b;
+  --warm-red: #c94b33;
+  --warm-orange: #df7b3a;
+  --shadow-blue: #132a61;
+}
+
+/* container */
+.ref-gradient-bg {
+  position: relative;
+  overflow: hidden;
+  background: #06060b;
+  isolation: isolate;
+}
+
+/* Main painted gradient */
+.ref-gradient-bg::before {
+  content: "";
+  position: absolute;
+  inset: -8%;
+  z-index: 0;
+  background:
+    /* dark right-side falloff */
+    radial-gradient(80% 90% at 88% 35%, rgba(0,0,0,0.92) 0%, rgba(0,0,0,0.72) 42%, rgba(0,0,0,0.00) 72%),
+    /* top-left warm bloom (red/orange) */
+    radial-gradient(54% 48% at 9% 14%, rgba(223,123,58,0.90) 0%, rgba(201,75,51,0.78) 28%, rgba(171,46,45,0.42) 52%, rgba(0,0,0,0) 74%),
+    /* left-bottom warm tail */
+    radial-gradient(40% 44% at 2% 88%, rgba(171,34,20,0.78) 0%, rgba(117,10,10,0.45) 42%, rgba(0,0,0,0) 76%),
+    /* center glow (icy blue / white-ish) */
+    radial-gradient(34% 34% at 39% 43%, rgba(205,227,255,0.78) 0%, rgba(147,189,255,0.48) 20%, rgba(100,154,255,0.28) 36%, rgba(0,0,0,0) 68%),
+    /* central blue mass */
+    radial-gradient(62% 68% at 50% 72%, rgba(45,99,214,0.95) 0%, rgba(34,74,171,0.86) 30%, rgba(19,42,97,0.72) 58%, rgba(0,0,0,0) 82%),
+    /* top-center violet haze */
+    radial-gradient(44% 34% at 38% 18%, rgba(182,120,176,0.44) 0%, rgba(109,99,184,0.30) 38%, rgba(0,0,0,0) 74%),
+    /* right-bottom deep blue-violet */
+    radial-gradient(48% 42% at 92% 92%, rgba(62,62,116,0.38) 0%, rgba(23,24,57,0.30) 42%, rgba(0,0,0,0) 80%),
+    /* global base */
+    linear-gradient(115deg, #0a0810 0%, #090b15 35%, #06070f 62%, #04040b 100%);
+  filter: saturate(1.06) contrast(1.04);
+  transform: scale(1.03);
+}
+
+/* Soft atmospheric blur layer */
+.ref-gradient-bg::after {
+  content: "";
+  position: absolute;
+  inset: -10%;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    radial-gradient(30% 26% at 30% 46%, rgba(180,210,255,0.18), rgba(0,0,0,0) 70%),
+    radial-gradient(46% 40% at 53% 64%, rgba(84,146,255,0.16), rgba(0,0,0,0) 74%),
+    radial-gradient(30% 26% at 13% 20%, rgba(255,173,108,0.13), rgba(0,0,0,0) 68%);
+  filter: blur(22px) saturate(1.08);
+  opacity: 0.95;
+}
+
+/* Grain layer */
+.ref-gradient-bg .grain {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140' viewBox='0 0 140 140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.15' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='table' tableValues='0 0.06'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E"),
+    radial-gradient(rgba(255,255,255,0.07) 0.55px, transparent 0.9px),
+    radial-gradient(rgba(20,28,60,0.06) 0.55px, transparent 1px);
+  background-size: 180px 180px, 3px 3px, 4px 4px;
+  background-position: 0 0, 0 0, 1px 1px;
+  mix-blend-mode: soft-light;
+  opacity: 0.95;
+}
+
+/* Optional vignette */
+.ref-gradient-bg .vignette {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  background:
+    radial-gradient(130% 100% at 50% 50%, rgba(0,0,0,0) 38%, rgba(0,0,0,0.28) 72%, rgba(0,0,0,0.58) 100%);
+}
+
+/* Hero: ref-gradient-bg fills the section and sits behind content */
+section.hero-simple.hero-dark .ref-gradient-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+/* MIRRORED version (red-left becomes red-right etc.) */
+.ref-gradient-bg.is-mirrored .grain,
+.ref-gradient-bg.is-mirrored .vignette {
+  transform: scaleX(-1);
+  transform-origin: center;
+}
+.ref-gradient-bg.is-mirrored::before {
+  transform: scaleX(-1) scale(1.03);
+  transform-origin: center;
+}
+.ref-gradient-bg.is-mirrored::after {
+  transform: scaleX(-1);
+  transform-origin: center;
+}

@@ -1,0 +1,115 @@
+/* ============================================
+   HERO: фон под силуэт — холодный слева, тёплый справа, тёмный низ/центр
+   Без изменения структуры, только слои фона.
+   ============================================ */
+
+/* Фон собирается в .ref-gradient-bg::before (внутри hero) */
+section.hero-simple.hero-dark .ref-gradient-bg {
+  background: #04060d;
+}
+
+section.hero-simple.hero-dark .ref-gradient-bg::before {
+  content: "";
+  position: absolute;
+  inset: -8%;
+  z-index: 0;
+  background:
+    /* 1. Глубокая тьма снизу (поверх остальных слоёв) */
+    linear-gradient(
+      180deg,
+      rgba(2, 6, 16, 0.35) 0%,
+      rgba(2, 6, 16, 0.7) 58%,
+      rgba(0, 0, 0, 0.92) 100%
+    ),
+    /* 2. Мягкая розовая дымка (центр-сверху) */
+    radial-gradient(
+      50% 45% at 48% 28%,
+      rgba(255, 190, 220, 0.2) 0%,
+      rgba(240, 160, 200, 0.12) 35%,
+      transparent 65%
+    ),
+    /* 3. Сине-фиолетовый (purple-blue) слой — левая часть / центр-слева */
+    radial-gradient(
+      48% 50% at 30% 42%,
+      rgba(100, 120, 220, 0.26) 0%,
+      rgba(80, 90, 200, 0.16) 38%,
+      rgba(60, 70, 180, 0.08) 60%,
+      transparent 78%
+    ),
+    /* 4. Дополнительный голубоватый слой слева */
+    radial-gradient(
+      45% 55% at 22% 52%,
+      rgba(120, 180, 255, 0.28) 0%,
+      rgba(80, 150, 240, 0.16) 40%,
+      transparent 70%
+    ),
+    /* 5. Тёплое свечение справа — чистый оранжевый */
+    radial-gradient(
+      42% 62% at 84% 26%,
+      rgba(255, 180, 60, 0.4) 0%,
+      rgba(255, 160, 45, 0.26) 24%,
+      rgba(255, 140, 35, 0.12) 42%,
+      transparent 72%
+    ),
+    /* 6. Холодное свечение слева — синий как у кнопок (#0071e3 / #0a84ff) */
+    radial-gradient(
+      52% 70% at 34% 58%,
+      rgba(10, 132, 255, 0.42) 0%,
+      rgba(0, 113, 227, 0.28) 28%,
+      rgba(0, 95, 210, 0.16) 44%,
+      transparent 76%
+    ),
+    /* 7. Узкое холодное пятно за фигурой — accent blue */
+    radial-gradient(
+      24% 48% at 56% 44%,
+      rgba(64, 156, 255, 0.24) 0%,
+      rgba(10, 132, 255, 0.16) 30%,
+      transparent 74%
+    ),
+    /* 8. Тёплая дымка слева-сверху — чистый оранжевый */
+    radial-gradient(
+      34% 46% at 14% 18%,
+      rgba(255, 175, 55, 0.18) 0%,
+      rgba(255, 155, 40, 0.1) 34%,
+      transparent 74%
+    ),
+    /* 9. Базовая тёмная подложка */
+    linear-gradient(135deg, #060913 0%, #070d1f 38%, #050811 70%, #04060d 100%);
+  background-size: 100% 100%;
+  background-position: 0 0;
+  background-repeat: no-repeat;
+  filter: brightness(1.9) contrast(1.18) saturate(1.48);
+  transform: none;
+}
+
+/* Убираем атмосферный blur в hero, чтобы не гасить свет и не мешать тексту */
+section.hero-simple.hero-dark .ref-gradient-bg::after {
+  display: none;
+}
+
+/* Дополнительное затемнение низа — overlay поверх фона, под контентом */
+section.hero-simple.hero-dark::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    radial-gradient(70% 55% at 52% 100%, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0.55) 46%, transparent 78%),
+    linear-gradient(180deg, transparent 52%, rgba(0, 0, 0, 0.36) 76%, rgba(0, 0, 0, 0.72) 100%);
+}
+
+/* Зерно — очень деликатно, почти не заметно на тексте */
+section.hero-simple.hero-dark .ref-gradient-bg .grain {
+  opacity: 0.07;
+}
+
+/* Виньетка в hero оставляем мягкой, не перебиваем свет */
+section.hero-simple.hero-dark .ref-gradient-bg .vignette {
+  background: radial-gradient(
+    130% 100% at 50% 50%,
+    transparent 35%,
+    rgba(0, 0, 0, 0.2) 70%,
+    rgba(0, 0, 0, 0.45) 100%
+  );
+}

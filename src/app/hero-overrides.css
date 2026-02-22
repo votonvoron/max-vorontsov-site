@@ -1,0 +1,13 @@
+/* Подключается после utilities.css — переопределения hero (свечение и выравнивание) */
+
+/* Убираем виньетку для упрощённого hero */
+.hero-simple.hero-dark::after {
+  display: none;
+}
+
+/* Выравнивание контента по левому краю (сетка как в «Про мене») */
+.hero-simple .hero-inner {
+  justify-items: start;
+}
+
+/* Фон hero задаётся через .ref-gradient-bg в ref-gradient-bg.css */
